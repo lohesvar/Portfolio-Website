@@ -1,0 +1,19 @@
+Python Development Internship ⚙️
+
+I'm happy to share that I have successfully completed my Pytthon Development Internship.
+
+During this internship, I had the opportunity to work on different Python-based projects, which helped me understand how Python can be applied beyond basic programming.
+
+Some of the projects I worked on included:
+
+🤖 A Gemini-inspired conversational AI application with the ability to maintain past conversations.
+
+📊 A data visualization project using Matplotlib to create charts such as bar charts and visualize data.
+
+🎙️ A voice-based assistant application that could respond to voice commands and perform tasks such as setting alarms, providing news, and checking weather information.
+
+Working on these projects helped me strengthen my Python skills while also improving my understanding of AI, data visualization, automation, and practical application development.
+
+A sincere thank you to QSkill(SR INDIA) and the mentors for the opportunity, guidance, and support throughout this internship. I'm grateful for the experience and everything I learned along the way. 
+
+Looking forward to building more and learning further! 🚀

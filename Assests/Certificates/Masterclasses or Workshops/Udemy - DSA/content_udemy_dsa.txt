@@ -1,0 +1,24 @@
+🎓 Completed: Data Structures & Algorithms in C++ on Udemy 
+
+
+
+I’m glad to share that I’ve completed the “Data Structures and Algorithms C++: Zero to Mastery” course on Udemy, with a total of 64.5 hours of structured learning.
+
+
+
+What I learned throughout the course: • Foundations of DSA and Time & Space Complexity analysis
+• Implementation of core data structures — Arrays, Strings, Linked Lists, Stacks, Queues
+• Tree structures — Binary Trees, Binary Search Trees, AVL Trees, Heaps & Tries
+• Sorting & Searching algorithms and their performance comparisons
+• Graph concepts & algorithms — BFS, DFS, Dijkstra, Topological Sorting, Minimum Spanning Tree (Prim & Kruskal)
+• Hashing & Hashmaps, collision resolution techniques
+• Introduction to Dynamic Programming and optimization approaches
+• Competitive coding patterns & best practices for problem-solving
+
+
+
+Thanks to instructors Ankit Thakran and Harsh Kajla for building a well-structured learning experience.
+
+
+
+Looking forward to applying these concepts to real development work and strengthening problem-solving further

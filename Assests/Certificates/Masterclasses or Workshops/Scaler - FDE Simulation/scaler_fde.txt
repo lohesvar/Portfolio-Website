@@ -1,0 +1,16 @@
+Most people think building an AI product ends when the code works.
+
+This weekend's Scaler Masterclass – The FDE Simulation: Build & Deploy AI in 3 Hours changed that perspective for me.
+
+One idea stood out: an AI product creates value only when it reaches people reliably at scale. That's where a Forward Deployed Engineer bridges technology, deployment, and real customer problems.
+
+My biggest takeaways:
+
+- Understand the problem before automating anything.
+- Strong UI and communication are as important as strong code.
+- Learn beyond Python—backend, APIs, cloud, Docker, and deployment.
+- AI can generate code, but engineers create systems that businesses can trust.
+
+This masterclass provided me with a roadmap , which gave me a much clearer picture of the skills I need to build over the next few years as I work.
+
+Grateful to Akash Rajpuria, Mihil Dikshit , Vaibhavi Pai and Scaler for the insightful session.

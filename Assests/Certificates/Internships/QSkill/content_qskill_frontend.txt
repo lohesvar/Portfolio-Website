@@ -1,0 +1,13 @@
+💻 Front-End Development Internship
+
+I'm happy to share that I have successfully completed my Front-End Development Internship.
+
+During this internship, I had the opportunity to work with React and Tailwind CSS, strengthening my understanding of modern front-end development and component-based UI design.
+
+As part of the internship, I worked on a Coding Ninjas website clone, which gave me practical experience in building user interfaces, structuring components, styling with Tailwind CSS, and bringing a real-world website design to life.
+
+This experience helped me better understand how modern front-end technologies are used to create clean, responsive, and interactive web interfaces.
+
+A sincere thank you to QSkill(SR INDIA) and the mentors for the opportunity, guidance, and support throughout the internship. 
+
+Looking forward to building more, learning more, and growing as a developer! 🚀

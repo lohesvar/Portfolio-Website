@@ -1,0 +1,13 @@
+🌐 Basic Web Development Internship
+
+I'm happy to share that I have successfully completed my Basic Web Development Internship.
+
+During this internship, I had the opportunity to strengthen my fundamentals in HTML, CSS, and JavaScript and understand how these technologies come together to create functional and interactive websites.
+
+As part of the internship, I worked on a Razorpay website clone, which gave me practical experience in recreating a real-world website interface and helped me improve my understanding of web layouts, styling, responsiveness, and basic interactivity.
+
+This experience helped me turn what I had learned through theory into practical development and gave me more confidence in building websites from scratch.
+
+A sincere thank you to QSkill(SR INDIA) and the mentors for the opportunity, guidance, and support throughout the internship. 
+
+Looking forward to continuing to learn, build, and improve! 🚀

@@ -1,0 +1,658 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section (Redesigned with Scattered Left & Right Skills + Mastery Percentages + Forehead Lines) -->
+<section id="hero" class="hero-ref-section">
+    <!-- Ambient Background Glow & Tech Dots Grid -->
+    <div class="hero-ambient-glow"></div>
+    <div class="tech-dots-grid grid-top-left"></div>
+    <div class="tech-dots-grid grid-top-right"></div>
+
+    <!-- SVG Overlay for Skill Lines pointing to Forehead -->
+    <svg id="hero-skills-svg" class="hero-skills-svg-overlay">
+        <defs>
+            <linearGradient id="line-glow-grad" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.9" />
+                <stop offset="60%" stop-color="var(--accent)" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9" />
+            </linearGradient>
+        </defs>
+        <!-- Dynamic pointer lines will be inserted here by JavaScript -->
+    </svg>
+
+    <div class="container hero-ref-container">
+        <!-- Giant Watermark Title Behind Character -->
+        <div class="hero-watermark-wrapper">
+            <h1 class="hero-watermark-title">Lohesvar</h1>
+            <span class="hero-script-tagline">Build. Learn. Impact.</span>
+        </div>
+
+        <!-- Main 3-Column Grid Stage -->
+        <div class="hero-stage-grid">
+            
+            <!-- LEFT COLUMN: About Me, Quote + Scattered Left Skills (Python, C, C++, HTML) -->
+            <div class="hero-left-column">
+                <!-- About Me Box -->
+                <div class="hero-info-card about-card glass-panel">
+                    <div class="card-header-bar">
+                        <div class="user-icon-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        </div>
+                        <span class="card-header-title">ABOUT ME</span>
+                        <div class="header-accent-line"></div>
+                    </div>
+                    <p class="about-card-text">
+                        Computer Science Student passionate about building efficient solutions and creating meaningful impact through technology.
+                    </p>
+                </div>
+
+                <!-- Left Scattered Skills -->
+                <div class="scattered-skills-group left-skills">
+                    <div class="skill-badge-item glass-panel" data-skill-id="python" data-side="left">
+                        <img src="{{ url_for('static', filename='assets/hero/icons/python.svg') }}" alt="Python" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">Python</span>
+                                <span class="skill-badge-percent">74%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 74%;"></div>
+                            </div>
+                        </div>
+                        <span class="skill-connector-dot"></span>
+                    </div>
+
+                    <div class="skill-badge-item glass-panel" data-skill-id="c" data-side="left">
+                        <img src="{{ url_for('static', filename='assets/hero/icons/cpp.svg') }}" alt="C" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">C</span>
+                                <span class="skill-badge-percent">68%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 68%;"></div>
+                            </div>
+                        </div>
+                        <span class="skill-connector-dot"></span>
+                    </div>
+
+                    <div class="skill-badge-item glass-panel" data-skill-id="cpp" data-side="left">
+                        <img src="{{ url_for('static', filename='assets/hero/icons/cpp.svg') }}" alt="C++" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">C++</span>
+                                <span class="skill-badge-percent">70%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        <span class="skill-connector-dot"></span>
+                    </div>
+
+                    <div class="skill-badge-item glass-panel" data-skill-id="html" data-side="left">
+                        <img src="{{ url_for('static', filename='assets/hero/icons/html.svg') }}" alt="HTML" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">HTML</span>
+                                <span class="skill-badge-percent">63%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 63%;"></div>
+                            </div>
+                        </div>
+                        <span class="skill-connector-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Quote Box -->
+                <div class="hero-info-card quote-card glass-panel">
+                    <span class="quote-mark open-quote">“</span>
+                    <p class="quote-card-text">
+                        Code with purpose.<br>
+                        Create with passion.<br>
+                        Impact lives.
+                    </p>
+                    <span class="quote-mark close-quote">”</span>
+                </div>
+            </div>
+
+            <!-- CENTER COLUMN: Headshot / Cutout Portrait -->
+            <div class="hero-center-column">
+                <div class="hero-portrait-wrapper" id="hero-portrait-wrapper">
+                    <!-- Lohesvar Cutout Image -->
+                    <img src="{{ url_for('static', filename='assets/hero/character_transparent.png') }}" 
+                         alt="Lohesvar" 
+                         class="hero-portrait-img" id="hero-portrait-img">
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Scattered Right Skills (SQL, Git & GitHub, CSS, JavaScript) -->
+            <div class="hero-right-column">
+                <div class="scattered-skills-group right-skills">
+                    <div class="skill-badge-item glass-panel" data-skill-id="sql" data-side="right">
+                        <span class="skill-connector-dot"></span>
+                        <img src="{{ url_for('static', filename='assets/hero/icons/sql.svg') }}" alt="SQL" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">SQL</span>
+                                <span class="skill-badge-percent">72%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 72%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-badge-item glass-panel" data-skill-id="git" data-side="right">
+                        <span class="skill-connector-dot"></span>
+                        <img src="{{ url_for('static', filename='assets/hero/icons/git.svg') }}" alt="Git & GitHub" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">Git & GitHub</span>
+                                <span class="skill-badge-percent">60%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-badge-item glass-panel" data-skill-id="css" data-side="right">
+                        <span class="skill-connector-dot"></span>
+                        <img src="{{ url_for('static', filename='assets/hero/icons/css.svg') }}" alt="CSS" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">CSS</span>
+                                <span class="skill-badge-percent">59%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 59%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-badge-item glass-panel" data-skill-id="js" data-side="right">
+                        <span class="skill-connector-dot"></span>
+                        <img src="{{ url_for('static', filename='assets/hero/icons/javascript.svg') }}" alt="JavaScript" class="skill-badge-icon">
+                        <div class="skill-badge-details">
+                            <div class="skill-badge-header">
+                                <span class="skill-badge-name">JavaScript</span>
+                                <span class="skill-badge-percent">40%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM BAR: 3 Feature Cards (Problem Solver, Lifelong Learner, Goal Oriented) -->
+        <div class="hero-bottom-bar">
+            <div class="hero-feature-card glass-panel">
+                <div class="feature-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <div class="feature-info">
+                    <h4 class="feature-title">Problem Solver</h4>
+                    <p class="feature-desc">Think · Code · Optimize</p>
+                </div>
+            </div>
+
+            <div class="hero-feature-card glass-panel">
+                <div class="feature-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <div class="feature-info">
+                    <h4 class="feature-title">Lifelong Learner</h4>
+                    <p class="feature-desc">Stay Curious · Keep Growing</p>
+                </div>
+            </div>
+
+            <div class="hero-feature-card glass-panel">
+                <div class="feature-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                </div>
+                <div class="feature-info">
+                    <h4 class="feature-title">Goal Oriented</h4>
+                    <p class="feature-desc">Consistent · Focused · Driven</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons (CTA) -->
+        <div class="hero-ref-cta">
+            <a href="#works" class="btn btn-primary">Explore My Projects 🚀</a>
+            <a href="/resume" class="btn btn-outline" target="_blank">Download Resume 📄</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- About Section -->
+<section id="about" class="about section-padding">
+    <div class="container about-container reveal-up">
+        <div class="section-header">
+            <h2>Quiet Confidence.</h2>
+            <p class="section-subtitle">My philosophy & approach</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>I believe in design that breathes. My style is rooted in minimalism, utilizing dark aesthetics,
+                    subtle glassmorphism, and cinematic typography to create immersive digital spaces.</p>
+                <p>I focus on building scalable, futuristic web applications that aren't just functional, but
+                    emotionally engaging. I am constantly learning and exploring new technologies.</p>
+            </div>
+            <div class="about-visual">
+                <div class="glass-panel floating-element">
+                    <div class="code-snippet">
+                        <span class="keyword">const</span> <span class="variable">mindset</span> = {
+                        <br>&nbsp;&nbsp;style: <span class="string">'calm & minimal'</span>,
+                        <br>&nbsp;&nbsp;focus: <span class="string">'futuristic'</span>,
+                        <br>&nbsp;&nbsp;craft: <span class="string">'premium quality'</span>
+                        <br>};
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="skills section-padding bg-alt">
+    <div class="container skills-container reveal-up">
+        <div class="section-header text-center">
+            <h2>Technical Arsenal.</h2>
+            <p class="section-subtitle">Tools I use to build the future</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category glass-card">
+                <h3>Frontend</h3>
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript </span>
+                </div>
+            </div>
+            <div class="skill-category glass-card">
+                <h3>Backend</h3>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">C</span>
+                    <span class="tag">C++</span>
+                </div>
+            </div>
+            <div class="skill-category glass-card">
+                <h3>Database & Tools</h3>
+                <div class="tags">
+                    <span class="tag">MySQL</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services section-padding">
+    <div class="container services-container reveal-up">
+        <div class="section-header text-center">
+            <h2>What I Do.</h2>
+            <p class="section-subtitle">Elevating brands through technology</p>
+        <div class="services-grid">
+            <div class="service-card glass-card hover-glow">
+                <div class="service-num-badge">01</div>
+                <h3>Web Development</h3>
+                <p>Building responsive, functional websites with a focus on clean UI, practical features, and real-world usability.</p>
+            </div>
+
+            <div class="service-card glass-card hover-glow">
+                <div class="service-num-badge">02</div>
+                <h3>AI-Assisted Development</h3>
+                <p>Using AI as a development partner — for researching, prototyping, debugging, automating repetitive work, and turning ideas into working products.</p>
+            </div>
+
+            <div class="service-card glass-card hover-glow">
+                <div class="service-num-badge">03</div>
+                <h3>Systems & Problem Solving</h3>
+                <p>Exploring how software works underneath the surface — from databases and backend logic to experimenting with operating-system concepts and low-level development.</p>
+            </div>
+
+            <div class="service-card glass-card hover-glow">
+                <div class="service-num-badge">04</div>
+                <h3>Personal Optimization</h3>
+                <p>Experimenting with better ways to learn, work, organize, and improve — using technology, systems, and deliberate habits rather than just motivation.</p>
+            </div>
+
+            <div class="service-card glass-card hover-glow">
+                <div class="service-num-badge">05</div>
+                <h3>Continuous Learning</h3>
+                <p>Constantly picking up new technologies and testing them through projects, workshops, competitions, and hands-on experimentation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements Section -->
+<section id="achievements" class="achievements section-padding bg-alt">
+    <div class="container achievements-container reveal-up">
+        <div class="section-header text-center">
+            <h2>Achievements & Milestones.</h2>
+            <p class="section-subtitle">Categorized by Internships, Competitions, and Masterclasses / Workshops</p>
+        </div>
+
+        <!-- Filter Tab Navigation -->
+        <div class="achievements-filter-bar">
+            <button class="achieve-tab-btn active" data-filter="all">
+                <span class="tab-icon">✨</span> All Achievements
+            </button>
+            <button class="achieve-tab-btn" data-filter="internships">
+                <span class="tab-icon">💼</span> Internships
+            </button>
+            <button class="achieve-tab-btn" data-filter="competitions">
+                <span class="tab-icon">🏆</span> Competitions
+            </button>
+            <button class="achieve-tab-btn" data-filter="workshops">
+                <span class="tab-icon">🎓</span> Masterclasses / Workshops
+            </button>
+        </div>
+
+        <!-- Achievements Cards Grid -->
+        <div class="achievements-grid" id="achievements-grid">
+            
+            <!-- CATEGORY 1: COMPETITIONS -->
+            <div class="achievement-card glass-card hover-glow" data-category="competitions">
+                <div class="achievement-badge badge-competition">
+                    <span class="badge-icon">🏆</span> Competition · 🥇 1st Prize
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">1st Prize – Debugging (IMPERIA 2.0 2K26)</h3>
+                        <span class="achievement-date">3 Sept 2026 · State Level</span>
+                    </div>
+                    <div class="achievement-org">Mannar Thirumalai Naicker College (Dept of Computer Science)</div>
+                    <p class="achievement-desc">
+                        Secured 1st Prize in Debugging representing The Madura College at IMPERIA 2.0 2K26 State Level Inter-College Meet. Put logical thinking, code analysis, and problem-solving skills to the test under strict time constraints.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">1st Prize 🏆</span>
+                        <span class="tag">Debugging</span>
+                        <span class="tag">Problem Solving</span>
+                        <span class="tag">State Level</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Competitions/Mannar College/WhatsApp Image 2026-09-20 at 5.30.05 PM.jpeg" target="_blank" class="cert-link-btn">
+                            View Certificate 📜
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card glass-card hover-glow" data-category="competitions">
+                <div class="achievement-badge badge-competition">
+                    <span class="badge-icon">🏆</span> Competition · 🥉 3rd Prize
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">3rd Prize – Stress Interview (GEN5 2K26)</h3>
+                        <span class="achievement-date">2026 · Intercollegiate Meet</span>
+                    </div>
+                    <div class="achievement-org">The American College, Madurai (Dept of IT)</div>
+                    <p class="achievement-desc">
+                        Secured 3rd Prize in the "Stress Interview" event at GEN5 2K26. Demonstrated composure, structured reasoning, and rapid adaptation under high-pressure, challenging interview scenarios.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">3rd Prize 🏆</span>
+                        <span class="tag">Stress Interview</span>
+                        <span class="tag">Communication</span>
+                        <span class="tag">Composure</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Competitions/The American College/WhatsApp Image 2026-09-20 at 5.30.06 PM.jpeg" target="_blank" class="cert-link-btn">
+                            View Certificate 📜
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 2: INTERNSHIPS -->
+            <div class="achievement-card glass-card hover-glow" data-category="internships">
+                <div class="achievement-badge badge-internship">
+                    <span class="badge-icon">💼</span> Internship
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Web Development & Python Internship</h3>
+                        <span class="achievement-date">Completed · Full Stack</span>
+                    </div>
+                    <div class="achievement-org">Aruvi Institute of Learning (Guided by Chairmakani V)</div>
+                    <p class="achievement-desc">
+                        Hands-on internship working on real-world software requirements. Developed web components connecting frontend (HTML, CSS, JS), backend (Python, Django), and database (MySQL).
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Django</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Full Stack</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Internships/Aruvi Institute/aruvi_intern.png" target="_blank" class="cert-link-btn">
+                            View Certificate 📜
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card glass-card hover-glow" data-category="internships">
+                <div class="achievement-badge badge-internship">
+                    <span class="badge-icon">💼</span> Internship
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Python Development Internship</h3>
+                        <span class="achievement-date">Completed · AI & Automation</span>
+                    </div>
+                    <div class="achievement-org">QSkill (SR INDIA)</div>
+                    <p class="achievement-desc">
+                        Built end-to-end Python applications including a Gemini-inspired conversational AI app with history state, data visualization dashboards using Matplotlib, and a voice assistant executing tasks, alarms, and weather commands.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Gemini AI App</span>
+                        <span class="tag">Matplotlib</span>
+                        <span class="tag">Voice Assistant</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Internships/QSkill/qskill_python.pdf" target="_blank" class="cert-link-btn">
+                            View Certificate (PDF) 📄
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card glass-card hover-glow" data-category="internships">
+                <div class="achievement-badge badge-internship">
+                    <span class="badge-icon">💼</span> Internship
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Front-End Development Internship</h3>
+                        <span class="achievement-date">Completed · React & Tailwind</span>
+                    </div>
+                    <div class="achievement-org">QSkill (SR INDIA)</div>
+                    <p class="achievement-desc">
+                        Developed modern frontend interfaces using React and Tailwind CSS. Built a full Coding Ninjas website clone, applying component-based UI design, responsive layouts, and interactive elements.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Coding Ninjas Clone</span>
+                        <span class="tag">UI/UX</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Internships/QSkill/QSkil_frontend.pdf" target="_blank" class="cert-link-btn">
+                            View Certificate (PDF) 📄
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card glass-card hover-glow" data-category="internships">
+                <div class="achievement-badge badge-internship">
+                    <span class="badge-icon">💼</span> Internship
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Basic Web Development Internship</h3>
+                        <span class="achievement-date">Completed · Web Clones</span>
+                    </div>
+                    <div class="achievement-org">QSkill (SR INDIA)</div>
+                    <p class="achievement-desc">
+                        Strengthened core Web Development fundamentals in HTML, CSS, and JavaScript. Built a Razorpay website clone from scratch, mastering responsive grid layouts, payment UI styling, and browser interactivity.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Razorpay Clone</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Internships/QSkill/QSkill_basicweb.pdf" target="_blank" class="cert-link-btn">
+                            View Certificate (PDF) 📄
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 3: MASTERCLASSES / WORKSHOPS -->
+            <div class="achievement-card glass-card hover-glow" data-category="workshops">
+                <div class="achievement-badge badge-workshop">
+                    <span class="badge-icon">🎓</span> Masterclass / Workshop
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Data Structures & Algorithms C++ (64.5 Hours)</h3>
+                        <span class="achievement-date">Udemy · Certified</span>
+                    </div>
+                    <div class="achievement-org">Udemy (Ankit Thakran & Harsh Kajla)</div>
+                    <p class="achievement-desc">
+                        Completed 64.5 hours of Zero to Mastery DSA training in C++. Mastered time/space complexity, Linked Lists, Trees (BST, AVL, Heaps, Tries), Graph algorithms (BFS, DFS, Dijkstra, Prim/Kruskal), Hashing, and Dynamic Programming.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">Data Structures</span>
+                        <span class="tag">Algorithms</span>
+                        <span class="tag">Dynamic Programming</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Masterclasses or Workshops/Udemy - DSA/DSA Certificate.png" target="_blank" class="cert-link-btn">
+                            View Certificate 📜
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card glass-card hover-glow" data-category="workshops">
+                <div class="achievement-badge badge-workshop">
+                    <span class="badge-icon">🎓</span> Masterclass / Workshop
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">How to Crack AI Roles in OpenAI & Emergent</h3>
+                        <span class="achievement-date">Scaler · Masterclass</span>
+                    </div>
+                    <div class="achievement-org">Scaler Masterclass (Saurabh Kango, Ishika Panchal, Akhil Thyadi)</div>
+                    <p class="achievement-desc">
+                        Attended industry masterclass on AI engineering principles, problem-driven data modeling, building end-to-end AI products, continuous model evaluation, and leveraging AI with computer science fundamentals.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">AI Engineering</span>
+                        <span class="tag">OpenAI Roles</span>
+                        <span class="tag">System Thinking</span>
+                        <span class="tag">Data Analytics</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Masterclasses or Workshops/Scaler - Cracking Roles/WhatsApp Image 2026-09-19 at 11.49.12 AM (1).jpeg" target="_blank" class="cert-link-btn">
+                            View Certificate 📜
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-card glass-card hover-glow" data-category="workshops">
+                <div class="achievement-badge badge-workshop">
+                    <span class="badge-icon">🎓</span> Masterclass / Workshop
+                </div>
+                <div class="achievement-content">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">The FDE Simulation: Build & Deploy AI in 3 Hours</h3>
+                        <span class="achievement-date">Scaler · Masterclass</span>
+                    </div>
+                    <div class="achievement-org">Scaler Masterclass (Akash Rajpuria, Mihil Dikshit, Vaibhavi Pai)</div>
+                    <p class="achievement-desc">
+                        Forward Deployed Engineer simulation on building and deploying scalable AI products. Gained insights into bridge architecture between AI code, backend REST APIs, Docker containers, and cloud deployment.
+                    </p>
+                    <div class="achievement-tags">
+                        <span class="tag">FDE Simulation</span>
+                        <span class="tag">AI Deployment</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">REST APIs</span>
+                    </div>
+                    <div class="achievement-action">
+                        <a href="/assets/certificates/Masterclasses or Workshops/Scaler - FDE Simulation/WhatsApp Image 2026-09-19 at 11.49.12 AM.jpeg" target="_blank" class="cert-link-btn">
+                            View Certificate 📜
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Works Section -->
+<section id="works" class="works section-padding bg-alt">
+    <div class="container works-container reveal-up">
+        <div class="section-header text-center">
+            <h2>Featured Works.</h2>
+            <p class="section-subtitle">A showcase of my recent coding projects</p>
+        </div>
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <div class="project-image {% if not project.thumbnail %}dark-gradient-{{ (loop.index0 % 3) + 1 }}{% endif %}">
+                    {% if project.thumbnail %}
+                        <img src="{{ project.thumbnail }}" alt="{{ project.title }}">
+                    {% endif %}
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span>Project</span>
+                    </div>
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    {% if project.live_link %}
+                        <a href="{{ project.live_link }}" class="project-link" target="_blank">
+                            View Project <span class="arrow">&rarr;</span>
+                        </a>
+                    {% else %}
+                        <span class="project-link" style="color: var(--text-muted); cursor: not-allowed;">
+                            Offline/Backend Project
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center" style="grid-column: 1 / -1; padding: 40px 0;">
+                <p style="color: var(--text-muted); font-size: 1.1rem;">No projects found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

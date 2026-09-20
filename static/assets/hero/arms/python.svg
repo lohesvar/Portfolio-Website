@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 270 270" width="220" height="220">
+  <defs>
+    <linearGradient id="sleeve-python" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b2b31" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#2b2b31"/>
+      <stop offset="100%" stop-color="#3d3d46"/>
+    </linearGradient>
+    <radialGradient id="orb-python" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3776AB" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#3776AB" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3776AB" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-python" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+<g filter="url(#soft-python)">
+<path d="M150,210 Q120,140 70,60" fill="none" stroke="url(#sleeve-python)" stroke-width="30" stroke-linecap="round"/>
+<circle cx="70" cy="60" r="15" fill="none" stroke="#e8e8ec" stroke-width="3" opacity="0.85"/>
+<circle cx="58" cy="46" r="13" fill="#8a5a3f"/>
+<path d="M58,46 L36,30" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M58,46 L44,20" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M58,46 L58,16" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M58,46 L72,22" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M58,46 L82,36" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+</g>
+<circle cx="64" cy="10" r="22" fill="url(#orb-python)"/>
+</svg>

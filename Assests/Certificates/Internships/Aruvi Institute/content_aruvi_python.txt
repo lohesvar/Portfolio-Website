@@ -1,0 +1,9 @@
+Wrapped up a week-long internship recently, focused on Web Development and Python. 
+
+Got hands-on exposure to HTML, CSS, JavaScript, Python, Django, and MySQL, working on tasks based on real-world requirements at Aruvi Institute of Learning | Python, Full Stack, DS & ML Courses | Online Software Institute , under the guidance of Chairmakani V .
+
+Learned a fair amount — mostly about how the different pieces of a project (frontend, backend, database) actually connect and work together, which is something you don't really get from just reading about it.
+
+Still early this journey and looking forward to learning more.
+
+Thank you to Aruvi Institute of Learning | Python, Full Stack, DS & ML Courses | Online Software Institute and Chairmakani V mam for the opportunity, guidance, and support throughout this internship

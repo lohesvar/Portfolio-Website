@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHOLLERY | 3D Interactive Fine Art Gallery</title>
+  <meta name="description" content="Explore PHOLLERY, a premium scroll-driven 3D art gallery featuring immersive perspectives, custom layout modes, and dynamic red/black and red/white aesthetics.">
+  
+  <!-- SEO & Open Graph -->
+  <meta property="og:title" content="PHOLLERY | 3D Interactive Fine Art Gallery">
+  <meta property="og:description" content="Immerse yourself in a fine-tuned 3D visual journey. Explore stunning red, black, and white artworks with responsive scroll animations.">
+  <meta property="og:type" content="website">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-noir">
+
+  <!-- Custom Custom Cursor -->
+  <div class="cursor-dot" id="custom-cursor-dot"></div>
+  <div class="cursor-outline" id="custom-cursor-outline"></div>
+
+  <!-- Ambient Red Glowing Particles -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header & Interactive Controls -->
+  <header>
+    <div class="logo-container">
+      <h1 class="logo" id="logo-main">Phollery<span>.</span></h1>
+      <span class="logo-sub">Fine Art Gallery</span>
+    </div>
+    
+    <div class="controls-group">
+
+      
+      <!-- Theme Toggle -->
+      <button class="theme-toggle-btn" id="btn-theme-toggle" aria-label="Toggle light and dark theme" title="Switch Theme">
+        ✦
+      </button>
+      
+      <!-- Add Artwork Toggle -->
+      <button class="theme-toggle-btn" id="btn-open-upload" aria-label="Open upload panel" title="Add Artwork">
+        ＋
+      </button>
+    </div>
+  </header>
+
+  <!-- Tall Spacer to trigger window scroll -->
+  <div class="scroll-height-spacer" id="scroll-spacer"></div>
+
+  <!-- 3D Perspective Gallery Viewport -->
+  <main class="viewport-3d" id="gallery-viewport">
+    <div class="scene-3d" id="gallery-scene">
+      
+      <!-- Card 1: Cyberpunk Neon -->
+      <article class="gallery-card visible" data-index="1" id="card-1">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/cyberpunk_neon.png" alt="Sleek cyberpunk street at night in rain with glowing red neon lights" loading="eager">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Noir Digital</span>
+              <span class="card-index">01 / 08</span>
+            </div>
+            <h2 class="card-title">Neo-Tokyo Rain</h2>
+            <p class="card-desc">Rain-slicked asphalt reflecting vibrant red neon signs in a futuristic narrow alleyway.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Minimalist Architecture -->
+      <article class="gallery-card visible" data-index="2" id="card-2">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/minimalist_architecture.png" alt="Clean white minimalist museum interior with a red ribbon sculpture" loading="eager">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Alabaster Arch</span>
+              <span class="card-index">02 / 08</span>
+            </div>
+            <h2 class="card-title">Stark Ribbons</h2>
+            <p class="card-desc">Dynamic crimson curves contrasting against the geometric purity of white concrete walls and sunbeams.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Crimson Forest -->
+      <article class="gallery-card visible" data-index="3" id="card-3">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/crimson_forest.png" alt="Surreal forest with dark tree trunks and glowing red leaves" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Nature Surreal</span>
+              <span class="card-index">03 / 08</span>
+            </div>
+            <h2 class="card-title">Scarlet Arbor</h2>
+            <p class="card-desc">A deep, foggy woodland scene where organic black trunks support an explosion of glowing red foliage.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Fashion Portrait -->
+      <article class="gallery-card visible" data-index="4" id="card-4">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/fashion_portrait.png" alt="Model wearing a flowing structural crimson silk dress against a textured white wall" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">High Couture</span>
+              <span class="card-index">04 / 08</span>
+            </div>
+            <h2 class="card-title">Silk & Shadow</h2>
+            <p class="card-desc">The fluid motion of a heavy crimson dress captured in high contrast against a raw, off-white plaster background.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Futuristic Sculpture -->
+      <article class="gallery-card visible" data-index="5" id="card-5">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/futuristic_sculpture.png" alt="Futuristic glowing red crystal sculpture in a dark black gallery space" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Shattered Glass</span>
+              <span class="card-index">05 / 08</span>
+            </div>
+            <h2 class="card-title">Monolith Alpha</h2>
+            <p class="card-desc">A levitating geometric shard emitting crimson energy within a completely dark, light-absorbent room.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: Abstract Canvas -->
+      <article class="gallery-card visible" data-index="6" id="card-6">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/abstract_canvas.png" alt="Abstract canvas art with splashes of deep crimson paint on white background" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Modern Abstract</span>
+              <span class="card-index">06 / 08</span>
+            </div>
+            <h2 class="card-title">Crimson Spatter</h2>
+            <p class="card-desc">Expressive splatters and dynamic paint flows on a highly textured white canvas, representing raw creative release.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 7: Sports Car -->
+      <article class="gallery-card visible" data-index="7" id="card-7">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/sports_car.png" alt="Matte black luxury sports car with red neon outlines" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Design Industrial</span>
+              <span class="card-index">07 / 08</span>
+            </div>
+            <h2 class="card-title">Carbon Vector</h2>
+            <p class="card-desc">Precision-engineered curves of a high-performance vehicle highlighted by thin, razor-sharp crimson lines.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 8: Frost Roses -->
+      <article class="gallery-card visible" data-index="8" id="card-8">
+        <div class="card-inner">
+          <div class="card-img-container">
+            <img class="card-img" src="Images/frost_roses.png" alt="Crimson roses coated in white winter frost and snowflakes" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="card-tag">Macro Flora</span>
+              <span class="card-index">08 / 08</span>
+            </div>
+            <h2 class="card-title">Crystalline Bloom</h2>
+            <p class="card-desc">A deep red rose caught in the grasp of winter, its petals perfectly outlined by shimmering frost crystals.</p>
+            <div class="card-action">Explore Piece <span>→</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Floating HUD Panel -->
+  <section class="floating-hud" id="hud-panel" aria-label="Gallery Information">
+    <div class="hud-progress">
+      <span class="hud-progress-label" id="lbl-progress">Gallery Depth</span>
+      <div class="hud-bar-container">
+        <div class="hud-bar-fill" id="hud-progress-bar"></div>
+      </div>
+    </div>
+    <div class="hud-active-title" id="hud-active-title">Neo-Tokyo Rain</div>
+  </section>
+
+  <!-- Scroll Hint Indicator -->
+  <div class="scroll-hint" id="hint-scroll">
+    <span class="scroll-text">Scroll to Traverse</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <!-- Detail Modal -->
+  <section class="detail-modal" id="artwork-modal" aria-hidden="true" role="dialog">
+    <div class="modal-overlay" id="artwork-modal-overlay"></div>
+    <button class="modal-close-btn" id="btn-modal-close" aria-label="Close details dialog">✕</button>
+    
+    <div class="modal-content">
+      <div class="modal-img-wrapper">
+        <div class="modal-img-container" id="modal-3d-card">
+          <img class="modal-img" id="modal-display-img" src="" alt="">
+        </div>
+      </div>
+      
+      <div class="modal-info-panel">
+        <span class="modal-tag" id="modal-display-tag">Tag</span>
+        <h2 class="modal-title" id="modal-display-title">Title</h2>
+        <p class="modal-desc" id="modal-display-desc">Description text goes here.</p>
+        
+        <div class="modal-details">
+          <div class="detail-item">
+            <span class="detail-label">Artist</span>
+            <span class="detail-val" id="modal-display-artist">AI Synthesist</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Dimensions</span>
+            <span class="detail-val" id="modal-display-size">4096 × 4096 px</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Medium</span>
+            <span class="detail-val" id="modal-display-medium">Generative Fine Art</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Palette Analysis</span>
+            <div class="palette-container" id="modal-palette-container">
+              <!-- Swatches will be generated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Upload Drawer -->
+  <section class="upload-drawer" id="upload-drawer" aria-hidden="true" role="dialog">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Curate Artwork</h2>
+      <button class="drawer-close-btn" id="btn-drawer-close" aria-label="Close upload panel">✕</button>
+    </div>
+    
+    <form class="upload-form" id="upload-form" onsubmit="return false;">
+      <!-- Drag & Drop Zone -->
+      <div class="drag-drop-zone" id="drag-drop-zone">
+        <span class="upload-icon">✦</span>
+        <span class="upload-text">Drag & drop artwork file or click to browse</span>
+        <span class="upload-subtext">Supports PNG, JPG, JPEG (Max 1MB for persistence)</span>
+        <input type="file" id="input-file" accept="image/*" style="display: none;">
+        <div class="file-preview-container" id="file-preview-container" style="display: none;">
+          <img class="file-preview-img" id="file-preview-img" src="" alt="Uploaded image preview">
+          <button class="remove-preview-btn" id="btn-remove-preview" type="button">Remove Image</button>
+        </div>
+      </div>
+      
+      <!-- Input Fields -->
+      <div class="input-field">
+        <label for="input-title">Artwork Title</label>
+        <input type="text" id="input-title" placeholder="e.g. Neon Horizon" required autocomplete="off">
+      </div>
+
+      <div class="input-field">
+        <label for="input-tag">Category / Tag</label>
+        <input type="text" id="input-tag" placeholder="e.g. Cyberpunk" required autocomplete="off">
+      </div>
+
+      <div class="input-field">
+        <label for="input-artist">Artist Name</label>
+        <input type="text" id="input-artist" placeholder="e.g. Your Name" required autocomplete="off">
+      </div>
+
+      <div class="input-field">
+        <label for="input-medium">Medium</label>
+        <input type="text" id="input-medium" placeholder="e.g. Digital Art" required autocomplete="off">
+      </div>
+
+      <div class="input-field">
+        <label for="input-desc">Description</label>
+        <textarea id="input-desc" placeholder="Write a short backstory or description..." rows="3" required></textarea>
+      </div>
+      
+      <button class="submit-btn" id="btn-submit-artwork" type="submit">Curate Piece</button>
+    </form>
+  </section>
+
+  <!-- Javascript -->
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" class="magic-mandala-svg">
+  <defs>
+    <filter id="glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="grad-center-energy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9d00" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#e50914" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Central Glow Orb -->
+  <circle cx="300" cy="300" r="260" fill="url(#grad-center-energy)" />
+
+  <!-- Outer Dashed Sacred Geometry Ring 1 (Rotates Clockwise) -->
+  <circle cx="300" cy="300" r="275" fill="none" stroke="#e50914" stroke-width="2" stroke-dasharray="12 6 4 6" opacity="0.6" filter="url(#glow-gold)"/>
+
+  <!-- Outer Ring 2 -->
+  <circle cx="300" cy="300" r="255" fill="none" stroke="#ff9d00" stroke-width="1.5" opacity="0.75" filter="url(#glow-gold)"/>
+
+  <!-- 12 Radial Rays / Energy Spokes -->
+  <g stroke="#ff9d00" stroke-width="1" opacity="0.5" filter="url(#glow-gold)">
+    <line x1="300" y1="25" x2="300" y2="575"/>
+    <line x1="25" y1="300" x2="575" y2="300"/>
+    <line x1="106" y1="106" x2="494" y2="494"/>
+    <line x1="494" y1="106" x2="106" y2="494"/>
+    <line x1="56" y1="200" x2="544" y2="400"/>
+    <line x1="56" y1="400" x2="544" y2="200"/>
+  </g>
+
+  <!-- Inscribed Octagram / Star of Energy -->
+  <polygon points="300,45 375,120 480,120 480,225 555,300 480,375 480,480 375,480 300,555 225,480 120,480 120,375 45,300 120,225 120,120 225,120" 
+           fill="none" stroke="#ff9d00" stroke-width="2" opacity="0.6" filter="url(#glow-gold)"/>
+
+  <!-- Concentric Inner Circle -->
+  <circle cx="300" cy="300" r="195" fill="none" stroke="#e50914" stroke-width="2" stroke-dasharray="24 12" opacity="0.8"/>
+
+  <!-- Inner Hexagram Star -->
+  <polygon points="300,105 468,397 132,397" fill="none" stroke="#ff9d00" stroke-width="1.5" opacity="0.65"/>
+  <polygon points="300,495 132,203 468,203" fill="none" stroke="#ff9d00" stroke-width="1.5" opacity="0.65"/>
+
+  <!-- Core Pulsing Ring -->
+  <circle cx="300" cy="300" r="120" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.85" filter="url(#glow-gold)"/>
+  <circle cx="300" cy="300" r="100" fill="none" stroke="#e50914" stroke-width="1" stroke-dasharray="6 6" opacity="0.9"/>
+</svg>

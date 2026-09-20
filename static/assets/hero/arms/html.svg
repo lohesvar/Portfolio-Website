@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 270 270" width="220" height="220">
+  <defs>
+    <linearGradient id="sleeve-html" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b2b31" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#2b2b31"/>
+      <stop offset="100%" stop-color="#3d3d46"/>
+    </linearGradient>
+    <radialGradient id="orb-html" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E34F26" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#E34F26" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E34F26" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-html" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+<g filter="url(#soft-html)">
+<path d="M160,205 Q100,165 38,118" fill="none" stroke="url(#sleeve-html)" stroke-width="30" stroke-linecap="round"/>
+<circle cx="38" cy="118" r="15" fill="none" stroke="#e8e8ec" stroke-width="3" opacity="0.85"/>
+<circle cx="28" cy="110" r="13" fill="#8a5a3f"/>
+<path d="M28,110 L4,100" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M28,110 L2,114" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M28,110 L18,126" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+<path d="M28,110 L26,128" stroke="#a9754f" stroke-width="9" stroke-linecap="round"/>
+</g>
+<circle cx="-2" cy="104" r="22" fill="url(#orb-html)"/>
+</svg>

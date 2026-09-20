@@ -1,0 +1,33 @@
+Yesterday's masterclass gave me a lot more to think about than just AI. 🤖
+
+Yesterday , I attended the Scaler Masterclass on “How to Crack AI Roles in Companies Like OpenAI & Emergent”, featuring Saurabh Kango, Ishika Panchal and Akhil Thyadi.
+
+I joined expecting to learn more about AI roles. I came away with something more valuable — a different way of looking at problems, data, AI and career growth.
+
+A few takeaways that stood out to me:
+
+📊 Start with the problem, not the technology.
+Data becomes valuable when it helps us understand a business problem, make better decisions and prepare for what could happen next. Domain knowledge and asking the right questions can make those predictions far more meaningful.
+
+🔍 Turn questions into data-driven decisions.
+Understand the problem → find the relevant data → structure it → visualize it → identify patterns → build a model or equation → make a decision → continuously monitor the results.
+
+🤖 AI is more than prompting.
+The session reinforced something I strongly agree with: using AI tools is not the same as understanding AI. Strong fundamentals are still essential to understand what the AI is doing, identify its mistakes and build reliable solutions around it.
+
+⚙️ Build, don't just learn.
+One of the biggest messages I took away was to focus on building end-to-end products that solve real problems — products that can potentially create measurable value rather than projects built only to add another line to a resume.
+
+🧠 AI + fundamentals = leverage.
+Learning how to work with AI effectively is important, but it shouldn't replace DSA, programming, databases, system thinking and problem-solving. AI should amplify these skills, not become a substitute for them.
+
+🔄 AI systems need to evolve.
+The world, users and markets keep changing. A useful AI system therefore needs continuous evaluation, feedback and improvement rather than being treated as something that is built once and forgotten.
+
+Another point that stayed with me was the importance of finding the right problems, communities and opportunities to learn from others. I also opted in for the free 1:1 guidance session, which I'm looking forward to using to get more clarity on my next steps.
+
+The masterclass gave me a clearer picture of what I want to work towards: not just becoming someone who uses AI, but someone who can understand a problem, build a solution and create real value with AI.
+
+Thank you Saurabh Kango, Ishika Panchal and Akhil Thyadi for the insights and for making the session practical and career-focused.
+
+Now it's time to take the next step: learn → build → experiment → improve. 🚀
