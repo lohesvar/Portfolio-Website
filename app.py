@@ -56,8 +56,33 @@ PROJECTS = [
     }
 ]
 
+def send_from_directory_case_insensitive(base_dir, path):
+    """Serve a file from base_dir with case-insensitive path matching for Linux servers like Vercel."""
+    full_path = os.path.join(base_dir, path)
+    if os.path.exists(full_path) and os.path.isfile(full_path):
+        return send_file(full_path)
+    
+    parts = os.path.normpath(path).split(os.sep)
+    current = base_dir
+    for part in parts:
+        if not os.path.exists(current) or not os.path.isdir(current):
+            return "File not found", 404
+        found = False
+        part_lower = part.lower()
+        for item in os.listdir(current):
+            if item.lower() == part_lower:
+                current = os.path.join(current, item)
+                found = True
+                break
+        if not found:
+            return "File not found", 404
+            
+    if os.path.exists(current) and os.path.isfile(current):
+        return send_file(current)
+    return "File not found", 404
+
 def get_latest_resume():
-    assets_dir = 'D:/assets/Projects/Assets'
+    assets_dir = os.path.join(app.root_path, 'assets')
     if not os.path.exists(assets_dir):
         return None
     files = [os.path.join(assets_dir, f) for f in os.listdir(assets_dir) if os.path.isfile(os.path.join(assets_dir, f))]
@@ -84,17 +109,17 @@ def serve_resume():
         return send_file(resume_path, as_attachment=as_attachment, download_name=filename)
     return "Resume not found", 404
 
-@app.route('/assets/projects/<path:filename>')
-def serve_project_static(filename):
-    """Serve static project files from the Assets/Projects folder."""
-    return send_from_directory('D:/assets/Projects/Assets', filename)
+@app.route('/assets/<path:filename>')
+def serve_assets(filename):
+    """Serve any asset (Certificates, Projects, etc.) from the local assets directory."""
+    assets_dir = os.path.join(app.root_path, 'assets')
+    return send_from_directory_case_insensitive(assets_dir, filename)
 
-@app.route('/assets/certificates/<path:filename>')
-def serve_certificates(filename):
-    """Serve certificate images and PDFs from the local assets/Certificates directory."""
-    cert_dir = os.path.join(os.path.dirname(__file__), 'assets', 'Certificates')
-    return send_from_directory(cert_dir, filename)
-
+@app.route('/static/<path:filename>')
+def serve_static_custom(filename):
+    """Serve static files with case-insensitive fallback."""
+    static_dir = os.path.join(app.root_path, 'static')
+    return send_from_directory_case_insensitive(static_dir, filename)
 
 @app.route('/contact', methods=['POST'])
 def contact():
@@ -114,7 +139,6 @@ def contact():
 
         try:
             cursor = conn.cursor()
-            # Insert the message into the database
             query = "INSERT INTO messages (name, email, subject, message) VALUES (%s, %s, %s, %s)"
             values = (name, email, subject, message)
             cursor.execute(query, values)
@@ -131,4 +155,5 @@ def contact():
 if __name__ == '__main__':
     # Run application on 0.0.0.0 to enable local mobile access
     app.run(debug=True, host='0.0.0.0', port=5000)
+
 
