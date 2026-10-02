@@ -27,20 +27,20 @@ PROJECTS = [
     {
         'title': 'Gallery Page',
         'description': 'An interactive and visually stunning image gallery showcasing curated photography with smooth filters.',
-        'thumbnail': '/projects/gallery-page/thumbnail.png',
-        'live_link': '/projects/gallery-page/index.html'
+        'thumbnail': '/assets/Projects/gallery-page/thumbnail.png',
+        'live_link': '/assets/Projects/gallery-page/index.html'
     },
     {
         'title': 'To-do Project',
         'description': 'A minimal and responsive task tracking application to organize daily checklists and increase productivity.',
         'thumbnail': None,
-        'live_link': '/projects/to-do-project/index.html'
+        'live_link': '/assets/Projects/to-do-project/index.html'
     },
     {
         'title': 'To-do Project v2',
         'description': 'An upgraded and feature-rich version of the task manager with category filtering, searching, and refined animations.',
         'thumbnail': None,
-        'live_link': '/projects/to-do-project-v2/index.html'
+        'live_link': '/assets/Projects/to-do-project-v2/index.html'
     },
     {
         'title': 'NoteFlow',
@@ -57,7 +57,7 @@ PROJECTS = [
 ]
 
 def get_latest_resume():
-    assets_dir = 'D:/Projects/Assets'
+    assets_dir = 'D:/assets/Projects/Assets'
     if not os.path.exists(assets_dir):
         return None
     files = [os.path.join(assets_dir, f) for f in os.listdir(assets_dir) if os.path.isfile(os.path.join(assets_dir, f))]
@@ -84,15 +84,15 @@ def serve_resume():
         return send_file(resume_path, as_attachment=as_attachment, download_name=filename)
     return "Resume not found", 404
 
-@app.route('/projects/<path:filename>')
+@app.route('/assets/projects/<path:filename>')
 def serve_project_static(filename):
     """Serve static project files from the Assets/Projects folder."""
-    return send_from_directory('D:/Projects/Assets/Projects', filename)
+    return send_from_directory('D:/assets/Projects/Assets', filename)
 
 @app.route('/assets/certificates/<path:filename>')
 def serve_certificates(filename):
-    """Serve certificate images and PDFs from the local Assests/Certificates directory."""
-    cert_dir = os.path.join(os.path.dirname(__file__), 'Assests', 'Certificates')
+    """Serve certificate images and PDFs from the local assets/Certificates directory."""
+    cert_dir = os.path.join(os.path.dirname(__file__), 'assets', 'Certificates')
     return send_from_directory(cert_dir, filename)
 
 
