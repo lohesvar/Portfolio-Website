@@ -35,7 +35,7 @@ PROJECTS = [
         'description': 'A personal productivity application that brings notes and task management together in one place.',
         'thumbnail': None,
         'technologies': ['Python', 'Flask', 'PostgreSQL', 'Supabase'],
-        'live_link': 'https://eloa-4vtf7qt25-rslohesvar-2091.vercel.app'
+        'live_link': 'https://eloa-theta.vercel.app/login?next=%2F'
     },
     {
         'title': 'NoteFlow',
