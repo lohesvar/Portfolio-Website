@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="140" y1="65" x2="1055" y2="695" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A82735"/>
+      <stop offset="1" stop-color="#390D18"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="400" y1="138" x2="657" y2="405" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8E9"/>
+      <stop offset="1" stop-color="#E9D7C8"/>
+    </linearGradient>
+    <filter id="shadow" x="331" y="115" width="385" height="383" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.12 0 0 0 0 0.02 0 0 0 0 0.04 0 0 0 0.35 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#backdrop)"/>
+  <circle cx="600" cy="320" r="285" fill="#F2C477" fill-opacity=".035"/>
+  <g filter="url(#shadow)">
+    <path d="M420 165C420 153.954 428.954 145 440 145H608L675 212V427C675 438.046 666.046 447 655 447H440C428.954 447 420 438.046 420 427V165Z" fill="url(#paper)"/>
+    <path d="M608 145V193C608 203.493 616.507 212 627 212H675" fill="#D6BEB1"/>
+    <path d="M608 145V192C608 203.046 616.954 212 628 212H675" stroke="#C9A99B" stroke-width="2"/>
+    <path d="M469 261H585" stroke="#8E3340" stroke-width="10" stroke-linecap="round"/>
+    <path d="M469 296H574" stroke="#B57B73" stroke-width="7" stroke-linecap="round" stroke-opacity=".62"/>
+    <path d="M469 326H557" stroke="#B57B73" stroke-width="7" stroke-linecap="round" stroke-opacity=".42"/>
+    <path d="M469 379H525" stroke="#D2AA61" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="535" text-anchor="middle" fill="#FFF8F0" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="1.5">NoteFlow</text>
+  <path d="M527 568H673" stroke="#D2AA61" stroke-opacity=".8" stroke-width="2"/>
+</svg>

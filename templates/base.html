@@ -36,9 +36,11 @@
 </head>
 <body>
     <!-- Preloader -->
-    <div id="preloader" class="preloader">
-        <div class="loader-logo">✌️</div>
-        <div class="loader-line"></div>
+    <div id="preloader" class="preloader" role="status" aria-label="Loading portfolio">
+        <svg class="heartbeat-loader" viewBox="0 0 200 60" aria-hidden="true">
+            <path class="heartbeat-track" d="M5 30H65L77 30L87 14L99 47L112 7L126 30H195"/>
+            <path class="heartbeat-trace" d="M5 30H65L77 30L87 14L99 47L112 7L126 30H195"/>
+        </svg>
     </div>
 
     <!-- Navigation -->

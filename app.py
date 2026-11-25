@@ -39,9 +39,12 @@ PROJECTS = [
     },
     {
         'title': 'NoteFlow',
-        'description': 'A collaborative note-taking application powered by Flask and SQLite database storage.',
-        'thumbnail': None,
-        'live_link': 'http://localhost:8000'
+        'description': 'A minimal, full-stack note-taking application that lets users create, organize, share, and manage notes.',
+        'thumbnail': '/assets/Projects/noteflow/thumbnail.svg',
+        'category': 'Full-Stack Development',
+        'technologies': ['Python', 'Flask', 'Supabase PostgreSQL', 'HTML', 'CSS', 'JavaScript', 'Vercel'],
+        'live_link': 'https://noteflow-eta-two.vercel.app/login',
+        'link_label': 'Live Demo'
     },
     {
         'title': 'Perspy',
