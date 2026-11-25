@@ -31,16 +31,11 @@ PROJECTS = [
         'live_link': '/assets/Projects/gallery-page/index.html'
     },
     {
-        'title': 'To-do Project',
-        'description': 'A minimal and responsive task tracking application to organize daily checklists and increase productivity.',
+        'title': 'Eloa',
+        'description': 'A personal productivity application that brings notes and task management together in one place.',
         'thumbnail': None,
-        'live_link': '/assets/Projects/to-do-project/index.html'
-    },
-    {
-        'title': 'To-do Project v2',
-        'description': 'An upgraded and feature-rich version of the task manager with category filtering, searching, and refined animations.',
-        'thumbnail': None,
-        'live_link': '/assets/Projects/to-do-project-v2/index.html'
+        'technologies': ['Python', 'Flask', 'PostgreSQL', 'Supabase'],
+        'live_link': 'https://eloa-4vtf7qt25-rslohesvar-2091.vercel.app'
     },
     {
         'title': 'NoteFlow',

@@ -903,10 +903,13 @@ html[data-theme="light"] .hero-ambient-glow {
 }
 
 .project-card {
+    display: block;
     border-radius: 16px;
     overflow: hidden;
     background: var(--bg-alt);
     border: 1px solid var(--border-color);
+    color: inherit;
+    text-decoration: none;
     transition: var(--transition-smooth);
 }
 
@@ -916,9 +919,112 @@ html[data-theme="light"] .hero-ambient-glow {
     border-color: var(--border-hover);
 }
 
+.project-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
 .project-image {
     height: 240px;
     width: 100%;
+}
+
+.project-thumbnail-eloa {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 78% 20%, var(--border-hover), transparent 40%),
+        var(--gradient-1);
+}
+
+.eloa-preview {
+    position: relative;
+    width: min(440px, 100%);
+    height: 100%;
+    min-height: 190px;
+    overflow: hidden;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover .eloa-preview {
+    transform: scale(1.05);
+}
+
+.eloa-preview-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-title);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.eloa-preview-mark {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.eloa-preview-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.eloa-preview-label {
+    color: var(--accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.eloa-preview-copy strong {
+    color: var(--text-title);
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 3vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.eloa-preview-note {
+    position: absolute;
+    top: 25px;
+    right: 22px;
+    display: flex;
+    width: 108px;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text-muted);
+    font-size: 0.66rem;
+}
+
+.eloa-preview-line {
+    width: 100%;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.17);
+}
+
+.eloa-preview-line.short {
+    width: 64%;
 }
 
 /* Placeholder Gradients */
@@ -932,6 +1038,7 @@ html[data-theme="light"] .hero-ambient-glow {
 
 .project-tags {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 16px;
 }
@@ -1471,6 +1578,16 @@ html[data-theme="light"] .cert-link-btn:hover {
 @media (max-width: 768px) {
     html, body {
         overflow-x: hidden;
+    }
+
+    #services, #achievements, #works {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
     }
 
     .container {
