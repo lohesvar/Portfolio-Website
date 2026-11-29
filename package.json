@@ -19,6 +19,8 @@
   },
   "homepage": "https://github.com/lohesvar/Portfolio-Website#readme",
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@vercel/analytics": "^2.0.1",
+    "docx": "^9.16.2",
+    "mammoth": "^1.13.0"
   }
 }

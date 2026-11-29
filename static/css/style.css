@@ -899,6 +899,176 @@ html[data-theme="light"] .hero-ambient-glow {
     transition: var(--transition-smooth);
 }
 
+/* Experience Roadmap */
+.experience-timeline {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.experience-timeline::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: calc(50% - 1px);
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent) 8%, var(--accent) 92%, transparent);
+    box-shadow: var(--glow);
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-marker {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    padding-top: 38px;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.timeline-dot {
+    width: 16px;
+    height: 16px;
+    border: 4px solid var(--bg-dark);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent), var(--glow);
+}
+
+.timeline-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 34px;
+    background:
+        radial-gradient(ellipse at 100% 0, var(--tag-bg-hover), transparent 55%),
+        var(--glass-bg);
+    transition: var(--transition-smooth);
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-soft), var(--glow);
+}
+
+.timeline-item:nth-child(even) .timeline-card {
+    grid-column: 1;
+}
+
+.timeline-item.timeline-concurrent .timeline-card-parallel {
+    grid-column: 1 / 4;
+}
+
+.timeline-parallel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 18px;
+}
+
+.timeline-parallel-entry {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--tag-bg);
+}
+
+.timeline-status {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.timeline-parallel-entry .timeline-heading {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timeline-parallel-entry .timeline-heading h3 {
+    font-size: 1.15rem;
+}
+
+.timeline-parallel-entry .timeline-heading time {
+    align-self: flex-start;
+}
+
+.timeline-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.timeline-heading h3 {
+    margin-top: 5px;
+    font-size: 1.35rem;
+}
+
+.timeline-heading time {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.timeline-kicker {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.timeline-org {
+    margin-top: 8px;
+    color: var(--text-title);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.timeline-description {
+    margin-top: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+}
+
+.timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.timeline-tags span {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
 .tag:hover {
     color: var(--accent);
     border-color: var(--accent);
@@ -1256,6 +1426,50 @@ html[data-theme="light"] .service-num-badge {
     
     .hero-title {
         font-size: 2.8rem;
+    }
+
+    .timeline-heading {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .experience-timeline::before {
+        left: 22px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .timeline-marker {
+        grid-column: 1;
+    }
+
+    .timeline-item .timeline-card,
+    .timeline-item:nth-child(even) .timeline-card {
+        grid-column: 2;
+    }
+
+    .timeline-item.timeline-concurrent .timeline-card-parallel {
+        grid-column: 2;
+    }
+
+    .timeline-parallel {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .timeline-heading time {
+        align-self: flex-start;
+    }
+
+    .timeline-card {
+        padding: 24px 22px;
+    }
+
+    .timeline-card:hover {
+        transform: none;
     }
 }
 

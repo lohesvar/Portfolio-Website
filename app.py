@@ -79,17 +79,10 @@ def send_from_directory_case_insensitive(base_dir, path):
         return send_file(current)
     return "File not found", 404
 
-def get_latest_resume():
-    assets_dir = os.path.join(app.root_path, 'assets')
-    if not os.path.exists(assets_dir):
-        return None
-    files = [os.path.join(assets_dir, f) for f in os.listdir(assets_dir) if os.path.isfile(os.path.join(assets_dir, f))]
-    resume_files = [f for f in files if any(kw in os.path.basename(f).lower() for kw in ['resume', 'cv'])]
-    if not resume_files:
-        resume_files = files
-    if not resume_files:
-        return None
-    return max(resume_files, key=os.path.getmtime)
+def get_resume_page_path():
+    return os.path.join(
+        app.root_path, 'assets', 'Lohesvar_R_S_Resume.html'
+    )
 
 @app.route('/')
 def index():
@@ -98,13 +91,10 @@ def index():
 
 @app.route('/resume')
 def serve_resume():
-    """Find and serve the most recently updated resume file."""
-    resume_path = get_latest_resume()
+    """Serve the HTML resume preview generated from assets/build_resume.js."""
+    resume_path = get_resume_page_path()
     if resume_path and os.path.exists(resume_path):
-        filename = os.path.basename(resume_path)
-        ext = os.path.splitext(filename)[1].lower()
-        as_attachment = ext not in ['.pdf', '.txt']
-        return send_file(resume_path, as_attachment=as_attachment, download_name=filename)
+        return send_file(resume_path, mimetype='text/html', as_attachment=False)
     return "Resume not found", 404
 
 @app.route('/assets/<path:filename>')
