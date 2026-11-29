@@ -194,12 +194,58 @@ Packer.toBuffer(doc).then((b) => {
       console.warn("Resume HTML conversion messages:", messages);
     }
 
+    const resumeMarkup = value.replace(/^<p>/, "<h1>").replace(/<\/p>/, "</h1>");
+    const resumeStructuredData = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://lohesvar.vercel.app/resume",
+      "name": "Lohesvar R S | Resume",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Lohesvar R S",
+        "url": "https://lohesvar.vercel.app/",
+        "image": "https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png",
+        "jobTitle": "Computer Science Student",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "The Madura College",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Madurai",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "IN"
+          }
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/lohesvar-r-s-05414a266/",
+          "https://github.com/lohesvar"
+        ]
+      }
+    }).replace(/</g, "\\u003c");
+
     fs.writeFileSync(htmlPath, `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lohesvar R S — Computer Science student and software developer resume">
+  <meta name="description" content="View the resume of Lohesvar R S, a B.Sc. Computer Science student at The Madura College in Madurai, Tamil Nadu, with software projects, internships, technical skills, and achievements.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lohesvar.vercel.app/resume">
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Lohesvar R S | Resume">
+  <meta property="og:description" content="B.Sc. Computer Science student at The Madura College in Madurai, with software projects, internships, technical skills, and achievements.">
+  <meta property="og:url" content="https://lohesvar.vercel.app/resume">
+  <meta property="og:image" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lohesvar R S, B.Sc. Computer Science student at The Madura College in Madurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lohesvar R S | Resume">
+  <meta name="twitter:description" content="B.Sc. Computer Science student at The Madura College in Madurai, with software projects, internships, technical skills, and achievements.">
+  <meta name="twitter:image" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+  <meta name="twitter:image:alt" content="Lohesvar R S, B.Sc. Computer Science student at The Madura College in Madurai">
+  <script type="application/ld+json">${resumeStructuredData}</script>
   <title>Lohesvar R S | Resume</title>
   <style>
     :root { color-scheme: dark; font-family: Inter, "Segoe UI", Arial, sans-serif; }
@@ -212,7 +258,7 @@ Packer.toBuffer(doc).then((b) => {
     .topbar-actions a:hover { border-color: #e50914; background: rgba(229,9,20,.15); }
     .resume-paper { width: min(900px, calc(100% - 32px)); margin: 42px auto 64px; border-radius: 12px; background: #fff; color: #18202d; box-shadow: 0 24px 80px rgba(0,0,0,.4); }
     .resume-content { padding: clamp(26px, 6vw, 64px); font-family: Calibri, Arial, sans-serif; font-size: 15px; line-height: 1.48; }
-    .resume-content > p:first-child { margin: 0 0 8px; color: #1f2a44; font-size: 2rem; font-weight: 700; line-height: 1.15; text-align: center; }
+    .resume-content > h1:first-child { margin: 0 0 8px; color: #1f2a44; font-size: 2rem; font-weight: 700; line-height: 1.15; text-align: center; }
     .resume-content h2 { margin: 24px 0 9px; padding-bottom: 5px; border-bottom: 1px solid #1f2a44; color: #1f2a44; font-size: 1rem; letter-spacing: .045em; }
     .resume-content p { margin: 5px 0; }
     .resume-content ul, .resume-content ol { margin: 5px 0 9px; padding-left: 22px; }
@@ -223,7 +269,7 @@ Packer.toBuffer(doc).then((b) => {
       .topbar-actions a { padding: 8px 10px; font-size: .8rem; }
       .resume-paper { width: calc(100% - 20px); margin: 18px auto 30px; border-radius: 8px; }
       .resume-content { font-size: 14px; }
-      .resume-content > p:first-child { font-size: 1.65rem; }
+      .resume-content > h1:first-child { font-size: 1.65rem; }
     }
     @media print {
       :root { color-scheme: light; }
@@ -245,7 +291,7 @@ Packer.toBuffer(doc).then((b) => {
     </nav>
   </header>
   <main class="resume-paper">
-    <article class="resume-content">${value}</article>
+    <article class="resume-content">${resumeMarkup}</article>
   </main>
 </body>
 </html>`);

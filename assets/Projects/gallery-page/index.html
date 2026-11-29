@@ -3,18 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PHOLLERY | 3D Interactive Fine Art Gallery</title>
-  <meta name="description" content="Explore PHOLLERY, a premium scroll-driven 3D art gallery featuring immersive perspectives, custom layout modes, and dynamic red/black and red/white aesthetics.">
-  
-  <!-- SEO & Open Graph -->
-  <meta property="og:title" content="PHOLLERY | 3D Interactive Fine Art Gallery">
-  <meta property="og:description" content="Immerse yourself in a fine-tuned 3D visual journey. Explore stunning red, black, and white artworks with responsive scroll animations.">
+  <title>PHOLLERY | Interactive 3D Art Gallery by Lohesvar R S</title>
+  <meta name="description" content="Explore PHOLLERY, an interactive 3D fine-art gallery created by Lohesvar R S. Browse eight original artworks in a scroll-driven experience with theme and layout controls.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lohesvar.vercel.app/assets/Projects/gallery-page/index.html">
   <meta property="og:type" content="website">
-  
-  <!-- Stylesheet -->
+  <meta property="og:site_name" content="Lohesvar R S | Portfolio">
+  <meta property="og:title" content="PHOLLERY | Interactive 3D Art Gallery by Lohesvar R S">
+  <meta property="og:description" content="Browse eight original artworks in PHOLLERY, an interactive 3D fine-art gallery created by Lohesvar R S.">
+  <meta property="og:url" content="https://lohesvar.vercel.app/assets/Projects/gallery-page/index.html">
+  <meta property="og:image" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lohesvar R S, B.Sc. Computer Science student at The Madura College in Madurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PHOLLERY | Interactive 3D Art Gallery">
+  <meta name="twitter:description" content="Browse eight original artworks in PHOLLERY, an interactive 3D fine-art gallery created by Lohesvar R S.">
+  <meta name="twitter:image" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+  <meta name="twitter:image:alt" content="Lohesvar R S, B.Sc. Computer Science student at The Madura College in Madurai">
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="Images/cyberpunk_neon.jpg" fetchpriority="high">
   <link rel="stylesheet" href="index.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "PHOLLERY | Interactive 3D Art Gallery",
+      "url": "https://lohesvar.vercel.app/assets/Projects/gallery-page/index.html",
+      "description": "An interactive 3D fine-art gallery created by Lohesvar R S, featuring eight original artworks and scroll-driven layouts.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://lohesvar.vercel.app/",
+        "name": "Lohesvar R S | Portfolio"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Lohesvar R S",
+        "url": "https://lohesvar.vercel.app/"
+      }
+    }
+  </script>
 </head>
 <body class="theme-noir">
+  <a class="skip-link" href="#gallery-viewport">Skip to gallery content</a>
 
   <!-- Custom Custom Cursor -->
   <div class="cursor-dot" id="custom-cursor-dot"></div>
@@ -53,10 +88,10 @@
     <div class="scene-3d" id="gallery-scene">
       
       <!-- Card 1: Cyberpunk Neon -->
-      <article class="gallery-card visible" data-index="1" id="card-1">
+      <article class="gallery-card visible" data-index="1" id="card-1" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Neo-Tokyo Rain">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/cyberpunk_neon.png" alt="Sleek cyberpunk street at night in rain with glowing red neon lights" loading="eager">
+            <img class="card-img" src="Images/cyberpunk_neon.jpg" alt="Sleek cyberpunk street at night in rain with glowing red neon lights" width="1024" height="1024" loading="eager" fetchpriority="high" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -71,10 +106,10 @@
       </article>
 
       <!-- Card 2: Minimalist Architecture -->
-      <article class="gallery-card visible" data-index="2" id="card-2">
+      <article class="gallery-card visible" data-index="2" id="card-2" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Stark Ribbons">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/minimalist_architecture.png" alt="Clean white minimalist museum interior with a red ribbon sculpture" loading="eager">
+            <img class="card-img" src="Images/minimalist_architecture.jpg" alt="Clean white minimalist museum interior with a red ribbon sculpture" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -89,10 +124,10 @@
       </article>
 
       <!-- Card 3: Crimson Forest -->
-      <article class="gallery-card visible" data-index="3" id="card-3">
+      <article class="gallery-card visible" data-index="3" id="card-3" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Scarlet Arbor">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/crimson_forest.png" alt="Surreal forest with dark tree trunks and glowing red leaves" loading="lazy">
+            <img class="card-img" src="Images/crimson_forest.jpg" alt="Surreal forest with dark tree trunks and glowing red leaves" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -107,10 +142,10 @@
       </article>
 
       <!-- Card 4: Fashion Portrait -->
-      <article class="gallery-card visible" data-index="4" id="card-4">
+      <article class="gallery-card visible" data-index="4" id="card-4" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Silk and Shadow">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/fashion_portrait.png" alt="Model wearing a flowing structural crimson silk dress against a textured white wall" loading="lazy">
+            <img class="card-img" src="Images/fashion_portrait.jpg" alt="Model wearing a flowing structural crimson silk dress against a textured white wall" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -125,10 +160,10 @@
       </article>
 
       <!-- Card 5: Futuristic Sculpture -->
-      <article class="gallery-card visible" data-index="5" id="card-5">
+      <article class="gallery-card visible" data-index="5" id="card-5" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Monolith Alpha">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/futuristic_sculpture.png" alt="Futuristic glowing red crystal sculpture in a dark black gallery space" loading="lazy">
+            <img class="card-img" src="Images/futuristic_sculpture.jpg" alt="Futuristic glowing red crystal sculpture in a dark black gallery space" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -143,10 +178,10 @@
       </article>
 
       <!-- Card 6: Abstract Canvas -->
-      <article class="gallery-card visible" data-index="6" id="card-6">
+      <article class="gallery-card visible" data-index="6" id="card-6" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Crimson Spatter">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/abstract_canvas.png" alt="Abstract canvas art with splashes of deep crimson paint on white background" loading="lazy">
+            <img class="card-img" src="Images/abstract_canvas.jpg" alt="Abstract canvas art with splashes of deep crimson paint on white background" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -161,10 +196,10 @@
       </article>
 
       <!-- Card 7: Sports Car -->
-      <article class="gallery-card visible" data-index="7" id="card-7">
+      <article class="gallery-card visible" data-index="7" id="card-7" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Carbon Vector">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/sports_car.png" alt="Matte black luxury sports car with red neon outlines" loading="lazy">
+            <img class="card-img" src="Images/sports_car.jpg" alt="Matte black luxury sports car with red neon outlines" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -179,10 +214,10 @@
       </article>
 
       <!-- Card 8: Frost Roses -->
-      <article class="gallery-card visible" data-index="8" id="card-8">
+      <article class="gallery-card visible" data-index="8" id="card-8" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="artwork-modal" aria-label="View artwork: Crystalline Bloom">
         <div class="card-inner">
           <div class="card-img-container">
-            <img class="card-img" src="Images/frost_roses.png" alt="Crimson roses coated in white winter frost and snowflakes" loading="lazy">
+            <img class="card-img" src="Images/frost_roses.jpg" alt="Crimson roses coated in white winter frost and snowflakes" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="card-info">
             <div class="card-meta">
@@ -217,7 +252,7 @@
   </div>
 
   <!-- Detail Modal -->
-  <section class="detail-modal" id="artwork-modal" aria-hidden="true" role="dialog">
+  <section class="detail-modal" id="artwork-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-display-title" aria-describedby="modal-display-desc">
     <div class="modal-overlay" id="artwork-modal-overlay"></div>
     <button class="modal-close-btn" id="btn-modal-close" aria-label="Close details dialog">✕</button>
     
@@ -258,9 +293,9 @@
   </section>
 
   <!-- Slide-out Upload Drawer -->
-  <section class="upload-drawer" id="upload-drawer" aria-hidden="true" role="dialog">
+  <section class="upload-drawer" id="upload-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer-header">
-      <h2 class="drawer-title">Curate Artwork</h2>
+      <h2 class="drawer-title" id="drawer-title">Curate Artwork</h2>
       <button class="drawer-close-btn" id="btn-drawer-close" aria-label="Close upload panel">✕</button>
     </div>
     

@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalDisplayTitle = document.getElementById('modal-display-title');
   const modalDisplayDesc = document.getElementById('modal-display-desc');
   const modalPaletteContainer = document.getElementById('modal-palette-container');
+  let modalTrigger = null;
 
   // Upload Drawer Elements
   const btnOpenUpload = document.getElementById('btn-open-upload');
@@ -117,31 +118,62 @@ document.addEventListener('DOMContentLoaded', () => {
     card.className = 'gallery-card visible';
     card.id = `card-${index}`;
     card.setAttribute('data-index', index);
-    
-    card.innerHTML = `
-      <div class="card-inner">
-        <div class="card-img-container">
-          <img class="card-img" src="${item.imgSrc}" alt="${item.title}" loading="lazy">
-        </div>
-        <div class="card-info">
-          <div class="card-meta">
-            <span class="card-tag">${item.tag}</span>
-            <span class="card-index">${String(index).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>
-          </div>
-          <h2 class="card-title">${item.title}</h2>
-          <p class="card-desc">${item.description}</p>
-          <div class="card-action">Explore Piece <span>→</span></div>
-        </div>
-      </div>
-    `;
-    
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-controls', 'artwork-modal');
+    card.setAttribute('aria-label', `View artwork: ${item.title}`);
+
+    const cardInner = document.createElement('div');
+    cardInner.className = 'card-inner';
+    const imageContainer = document.createElement('div');
+    imageContainer.className = 'card-img-container';
+    const image = document.createElement('img');
+    image.className = 'card-img';
+    image.src = item.imgSrc;
+    image.alt = item.title;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    imageContainer.appendChild(image);
+
+    const cardInfo = document.createElement('div');
+    cardInfo.className = 'card-info';
+    const cardMeta = document.createElement('div');
+    cardMeta.className = 'card-meta';
+    const cardTag = document.createElement('span');
+    cardTag.className = 'card-tag';
+    cardTag.textContent = item.tag;
+    const cardIndex = document.createElement('span');
+    cardIndex.className = 'card-index';
+    cardIndex.textContent = `${String(index).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    cardMeta.append(cardTag, cardIndex);
+
+    const title = document.createElement('h2');
+    title.className = 'card-title';
+    title.textContent = item.title;
+    const description = document.createElement('p');
+    description.className = 'card-desc';
+    description.textContent = item.description;
+    const action = document.createElement('div');
+    action.className = 'card-action';
+    action.append(document.createTextNode('Explore Piece '));
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    action.appendChild(arrow);
+
+    cardInfo.append(cardMeta, title, description, action);
+    cardInner.append(imageContainer, cardInfo);
+    card.appendChild(cardInner);
+
     bindCardClick(card);
     return card;
   }
 
   // Bind click listener for modal view
   function bindCardClick(card) {
-    card.addEventListener('click', () => {
+    const openModal = () => {
+      modalTrigger = card;
       const cardIndex = parseInt(card.getAttribute('data-index')) - 1;
       const cardObj = cardData[cardIndex];
       const imgUrl = card.querySelector('.card-img').getAttribute('src');
@@ -175,6 +207,15 @@ document.addEventListener('DOMContentLoaded', () => {
       artworkModal.classList.add('active');
       artworkModal.setAttribute('aria-hidden', 'false');
       body.style.overflow = 'hidden'; // Lock scrolling
+      btnModalClose.focus();
+    };
+
+    card.addEventListener('click', openModal);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        card.click();
+      }
     });
   }
 
@@ -589,10 +630,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Modal Close triggers ---
   function closeModal() {
+    if (!artworkModal.classList.contains('active')) {
+      return;
+    }
     artworkModal.classList.remove('active');
     artworkModal.setAttribute('aria-hidden', 'true');
     body.style.overflow = ''; // Unlock scrolling
     modal3DCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    if (modalTrigger) {
+      modalTrigger.focus();
+    }
   }
 
   btnModalClose.addEventListener('click', closeModal);

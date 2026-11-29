@@ -1,0 +1,24 @@
+# Lohesvar R S
+
+> Personal portfolio of Lohesvar R S, an aspiring software developer and B.Sc. Computer Science student at The Madura College in Madurai, Tamil Nadu, India. Expected graduation: 2027. Self-assessed skills: Python (intermediate), Java (basic), and Data Structures and Algorithms (intermediate).
+
+## Public pages
+- [Portfolio homepage](https://lohesvar.vercel.app/): Skills, experience, achievements, and featured work.
+- [About Lohesvar R S](https://lohesvar.vercel.app/about-lohesvar): Education, interests, internships, certifications, awards, and detailed project information.
+- [The Madura College](https://www.maduracollege.edu.in/): Official college website.
+- [Resume](https://lohesvar.vercel.app/resume): Web version of the current resume.
+- [PHOLLERY 3D Art Gallery](https://lohesvar.vercel.app/assets/Projects/gallery-page/index.html): Interactive browser-based art gallery.
+
+## Public project repositories
+- [Eloa project details](https://lohesvar.vercel.app/about-lohesvar#project-eloa) - [repository](https://github.com/lohesvar/Eloa): Flask task management and productivity analytics.
+- [CampusOS project details](https://lohesvar.vercel.app/about-lohesvar#project-campusos) - [repository](https://github.com/lohesvar/CampusOS): Client-side academic portal prototype.
+- [NoteFlow project details](https://lohesvar.vercel.app/about-lohesvar#project-noteflow) - [repository](https://github.com/lohesvar/Noteflow): Flask and PostgreSQL note-sharing application.
+- [Perspy project details](https://lohesvar.vercel.app/about-lohesvar#project-perspy) - [repository](https://github.com/lohesvar/Perspy-Social-Media-Platform-): Flask social content-sharing prototype.
+- [PHOLLERY project details](https://lohesvar.vercel.app/about-lohesvar#project-phollery) - [live gallery](https://lohesvar.vercel.app/assets/Projects/gallery-page/index.html).
+- [Gepy project details](https://lohesvar.vercel.app/about-lohesvar#project-gepy): Python and Gemini API chatbot; no public demo or repository link is currently listed.
+
+## Professional profiles
+- [LinkedIn](https://www.linkedin.com/in/lohesvar-r-s-05414a266/)
+- [GitHub](https://github.com/lohesvar)
+
+Project and education descriptions are based on the public portfolio and resume. This file is a convenience index; it does not guarantee discovery, ranking, or inclusion by AI systems.

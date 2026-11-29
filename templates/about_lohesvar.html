@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}Lohesvar R S | B.Sc. Computer Science Student in Madurai{% endblock %}
+{% block meta_description %}Lohesvar R S is a B.Sc. Computer Science student in Madurai, graduating in 2027. Aspiring software developer with intermediate Python skills.{% endblock %}
+{% block canonical_url %}https://lohesvar.vercel.app/about-lohesvar{% endblock %}
+{% block og_type %}profile{% endblock %}
+{% block og_title %}Lohesvar R S | Student and Aspiring Software Developer{% endblock %}
+{% block og_description %}About Lohesvar R S, a B.Sc. Computer Science student at The Madura College in Madurai, Tamil Nadu, expected to graduate in 2027.{% endblock %}
+{% block og_url %}https://lohesvar.vercel.app/about-lohesvar{% endblock %}
+{% block twitter_title %}Lohesvar R S | Student and Aspiring Software Developer{% endblock %}
+{% block twitter_description %}B.Sc. Computer Science student at The Madura College in Madurai, graduating in 2027 and interested in software development and engineering.{% endblock %}
+
+{% block content %}
+<div class="identity-page">
+    <section class="identity-hero">
+        <div class="container">
+            <nav class="identity-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li aria-current="page">About Lohesvar R S</li>
+                </ol>
+            </nav>
+            <div class="identity-intro-grid">
+                <figure class="identity-portrait-frame">
+                    <img src="{{ url_for('static', filename='assets/hero/character_800.png') }}"
+                         alt="Illustrated portrait of Lohesvar R S from the portfolio homepage"
+                         width="800" height="800" decoding="async">
+                </figure>
+                <header class="identity-intro">
+                    <p class="identity-eyebrow">PERSONAL PROFILE</p>
+                    <h1>About Lohesvar R S</h1>
+                    <p class="identity-lede">
+                        I am Lohesvar R S, a B.Sc. Computer Science student at The Madura College in
+                        Madurai, Tamil Nadu, India, expecting to graduate in 2027. I am an aspiring
+                        software developer interested in software development, software engineering,
+                        backend and application development, and problem-solving.
+                    </p>
+                    <div class="identity-profile-links" aria-label="Professional profiles">
+                        <a class="btn btn-primary" href="https://www.linkedin.com/in/lohesvar-r-s-05414a266/"
+                           target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+                        <a class="btn btn-outline" href="https://github.com/lohesvar"
+                           target="_blank" rel="noopener noreferrer">GitHub profile</a>
+                    </div>
+                    <dl class="identity-facts glass-panel">
+                        <div>
+                            <dt>Degree</dt>
+                            <dd>B.Sc. Computer Science</dd>
+                        </div>
+                        <div>
+                            <dt>College</dt>
+                            <dd>The Madura College</dd>
+                        </div>
+                        <div>
+                            <dt>Location</dt>
+                            <dd>Madurai, Tamil Nadu, India</dd>
+                        </div>
+                        <div>
+                            <dt>Expected graduation</dt>
+                            <dd>2027</dd>
+                        </div>
+                    </dl>
+                </header>
+            </div>
+        </div>
+    </section>
+
+    <section class="identity-section" id="education">
+        <div class="container">
+            <div class="section-header">
+                <h2>Education</h2>
+                <p class="section-subtitle">Current studies and academic background</p>
+            </div>
+            <article class="identity-entry glass-card" id="madura-college">
+                <h3>B.Sc. Computer Science</h3>
+                <p class="identity-entry-meta">
+                    <a href="https://www.maduracollege.edu.in/" target="_blank" rel="noopener noreferrer">
+                        The Madura College (Autonomous)
+                    </a> - Madurai, Tamil Nadu
+                </p>
+                <p>
+                    Currently pursuing a B.Sc. in Computer Science and expecting to graduate in 2027.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="identity-section identity-section-alt" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Skills</h2>
+                <p class="section-subtitle">Self-assessed proficiency in the skills listed here</p>
+            </div>
+            <dl class="identity-skill-groups">
+                <div class="identity-entry glass-card">
+                    <dt>Python</dt>
+                    <dd>Intermediate</dd>
+                </div>
+                <div class="identity-entry glass-card">
+                    <dt>Java</dt>
+                    <dd>Basic</dd>
+                </div>
+                <div class="identity-entry glass-card">
+                    <dt>Data Structures and Algorithms</dt>
+                    <dd>Intermediate</dd>
+                </div>
+            </dl>
+            <div class="identity-interests">
+                <h3>Software Development Interests</h3>
+                <ul class="identity-bullet-list">
+                    <li>Software engineering and software development</li>
+                    <li>Backend and application development</li>
+                    <li>Problem-solving</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="identity-section" id="internships">
+        <div class="container">
+            <div class="section-header">
+                <h2>Internships</h2>
+                <p class="section-subtitle">Internship details and status as shown in the portfolio</p>
+            </div>
+            <ol class="identity-timeline">
+                <li>
+                    <article class="identity-entry glass-card">
+                        <h3>MERN Stack Development and Software Engineering Intern</h3>
+                        <p class="identity-entry-meta">The Entrepreneurship Network (TEN) - Remote - Ongoing</p>
+                        <p>
+                            <time datetime="2026-11-27">27 November 2026</time> -
+                            <time datetime="2027-01-11">11 January 2027</time>.
+                            Two concurrent 45-day internship tracks focused on MERN stack development
+                            and software engineering.
+                        </p>
+                    </article>
+                </li>
+                <li>
+                    <article class="identity-entry glass-card">
+                        <h3>Python Development Intern</h3>
+                        <p class="identity-entry-meta">CodSoft - Upcoming</p>
+                        <p>
+                            <time datetime="2026-12-01">1 December 2026</time> -
+                            <time datetime="2026-12-31">31 December 2026</time>.
+                            One-month internship focused on Python development.
+                        </p>
+                    </article>
+                </li>
+                <li>
+                    <article class="identity-entry glass-card">
+                        <h3>Python, Front-End, and Web Development Intern</h3>
+                        <p class="identity-entry-meta">QSkill (SR India) - Virtual - Completed</p>
+                        <p>
+                            <time datetime="2026-07">July</time> -
+                            <time datetime="2026-08">August 2026</time>. Built a Gemini-inspired
+                            chat application with conversation history, a Matplotlib dashboard, and a
+                            voice assistant for tasks, alarms, and weather. Also built responsive
+                            Coding Ninjas and Razorpay website clones.
+                        </p>
+                    </article>
+                </li>
+                <li>
+                    <article class="identity-entry glass-card">
+                        <h3>Python Development Intern</h3>
+                        <p class="identity-entry-meta">Aruvi Institute of Learning - Tenkasi - Completed</p>
+                        <p>
+                            <time datetime="2026-06">June 2026</time> (7 days). Practiced Python
+                            object-oriented programming, file and exception handling, and Django
+                            fundamentals through mini-projects.
+                        </p>
+                    </article>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="identity-section identity-section-alt" id="certifications">
+        <div class="container">
+            <div class="section-header">
+                <h2>Certifications and Professional Development</h2>
+                <p class="section-subtitle">Courses and certificates listed in the portfolio</p>
+            </div>
+            <ul class="identity-bullet-list identity-entry glass-card">
+                <li>Internship certificates in Python, front-end, and basic web development (QSkill), and Python (Aruvi Institute of Learning).</li>
+                <li>Data Structures and Algorithms in C++ (64.5 hours), Udemy; Web Designing and Tools, The Madura College.</li>
+                <li>Artificial Intelligence, Cyber Security, and Soft Skills through SGBS Unnati / Societe Generale GSC.</li>
+                <li>Scaler: FDE Simulation and AI Roles Masterclass.</li>
+            </ul>
+            <p class="identity-related-link">
+                <a href="/#achievements">See certificate details in the portfolio achievements section</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="identity-section" id="awards">
+        <div class="container">
+            <div class="section-header">
+                <h2>Awards and Achievements</h2>
+                <p class="section-subtitle">Competition results and participation</p>
+            </div>
+            <ul class="identity-bullet-list identity-entry glass-card">
+                <li>First Prize in Debugging at IMPERIA 2.0 2K26, a state-level inter-collegiate meet at Mannar Thirumalai Naicker College (3 September 2026).</li>
+                <li>Third Prize in Stress Interview at GEN5 2K26, The American College, Madurai.</li>
+                <li>First and third prizes in departmental debugging events at The Madura College.</li>
+                <li>Participant in GREEN HACK 2026, a state-level hackathon, presenting Cyber-Green Guard, a simulated ESP32 EV and smart-bus security gateway. It was a simulation, not a certified or deployed vehicle-security system.</li>
+                <li>Participant in the Tata Imagination Challenge 2026 - Tata Quiz.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="identity-section identity-section-alt" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Software Projects</h2>
+                <p class="section-subtitle">Project descriptions, functionality, technology stacks, and available public links</p>
+            </div>
+            <div class="identity-project-list">
+                {% for project in projects %}
+                <article class="identity-project-card glass-card" id="project-{{ project.slug }}">
+                    <header class="identity-project-heading">
+                        <div>
+                            {% if project.category %}
+                            <p class="identity-eyebrow">{{ project.category }}</p>
+                            {% endif %}
+                            <h3>{{ project.title }}</h3>
+                        </div>
+                    </header>
+                    <p>{{ project.detail_description }}</p>
+                    <h4>Functionality</h4>
+                    <ul class="identity-bullet-list">
+                        {% for feature in project.features %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p class="identity-project-stack"><strong>Technologies:</strong> {{ project.profile_technologies | join(', ') }}</p>
+                    <div class="identity-project-links">
+                        {% if project.live_link %}
+                        <a class="btn btn-primary" href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer">
+                            Live project
+                        </a>
+                        {% endif %}
+                        {% if project.repository_link %}
+                        <a class="btn btn-outline" href="{{ project.repository_link }}" target="_blank" rel="noopener noreferrer">
+                            GitHub repository
+                        </a>
+                        {% endif %}
+                        {% if not project.live_link and not project.repository_link %}
+                        <p class="identity-link-note">No public demo or repository link is currently listed.</p>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="identity-section" id="profiles">
+        <div class="container identity-closing">
+            <h2>Professional Profiles</h2>
+            <p>These profiles use the same public name and portfolio links shown on this page.</p>
+            <div class="identity-profile-links">
+                <a class="btn btn-primary" href="https://www.linkedin.com/in/lohesvar-r-s-05414a266/"
+                   target="_blank" rel="noopener noreferrer">LinkedIn - Lohesvar R S</a>
+                <a class="btn btn-outline" href="https://github.com/lohesvar"
+                   target="_blank" rel="noopener noreferrer">GitHub - lohesvar</a>
+                <a class="btn btn-outline" href="/resume">View resume</a>
+                <a class="btn btn-outline" href="/#works">Featured projects</a>
+                <a class="btn btn-outline" href="/#experience">Experience</a>
+                <a class="btn btn-outline" href="/#achievements">Achievements</a>
+                <a class="btn btn-outline" href="/#skills">Skills</a>
+                <a class="btn btn-outline" href="/">Back to homepage</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -8,33 +8,52 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Lohesvar | Portfolio Website{% endblock %}</title>
-    
-    <!-- Meta Descriptions for SEO -->
-    <meta name="description" content="Portfolio of Lohesvar, an aspiring web developer. Focused on minimal, calm, futuristic, and creative design.">
-    
-    <!-- Google Fonts: Outfit, Inter, Caveat, Playfair Display -->
+    <title>{% block title %}Lohesvar R S | Computer Science Student at The Madura College , Madurai{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Portfolio of Lohesvar R S, a B.Sc. Computer Science student at The Madura College in Madurai, Tamil Nadu. Explore Python apps, software projects, internships, and skills.{% endblock %}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{% block canonical_url %}https://lohesvar.vercel.app/{% endblock %}">
+    <link rel="icon" href="{{ url_for('static', filename='assets/favicon.svg') }}" type="image/svg+xml">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:site_name" content="Lohesvar R S | Portfolio">
+    <meta property="og:title" content="{% block og_title %}Lohesvar R S | Computer Science Portfolio{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Portfolio of Lohesvar R S, a B.Sc. Computer Science student at The Madura College in Madurai, Tamil Nadu. Explore Python apps, software projects, internships, and skills.{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}https://lohesvar.vercel.app/{% endblock %}">
+    <meta property="og:image" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+    <meta property="og:image:secure_url" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lohesvar R S, B.Sc. Computer Science student at The Madura College in Madurai">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}Lohesvar R S | Computer Science Portfolio{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Portfolio of Lohesvar R S, a B.Sc. Computer Science student at The Madura College in Madurai, Tamil Nadu. Explore Python apps, software projects, internships, and skills.{% endblock %}">
+    <meta name="twitter:image" content="https://lohesvar.vercel.app/static/images/hero/portfolio-social-preview.png">
+    <meta name="twitter:image:alt" content="Lohesvar R S, B.Sc. Computer Science student at The Madura College in Madurai">
+    {% if request.path == '/' %}
+    <link rel="preload" as="image" href="{{ url_for('static', filename='assets/hero/character_800.png') }}" fetchpriority="high">
+    {% endif %}
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Custom CSS -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"></noscript>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
-    
-    <!-- GSAP Animation Engine CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    
-    <!-- Vercel Web Analytics -->
+    <script type="application/ld+json">{{ structured_data|tojson }}</script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script>
         window.va = window.va || function () {
             (window.vaq = window.vaq || []).push(arguments);
         };
     </script>
-    <script defer src="/_vercel/insights/script.js"></script>    
+    <script defer src="/_vercel/insights/script.js"></script>
     {% block head %}{% endblock %}
 </head>
 <body>
+    {% set home_prefix = '' if request.path == '/' else '/' %}
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <!-- Preloader -->
     <div id="preloader" class="preloader" role="status" aria-label="Loading portfolio">
         <svg class="heartbeat-loader" viewBox="0 0 200 60" aria-hidden="true">
@@ -46,15 +65,16 @@
     <!-- Navigation -->
     <header class="navbar" id="navbar">
         <div class="container nav-container">
-            <a href="#hero" class="logo">Lohesvar.</a>
+            <a href="{{ home_prefix }}#hero" class="logo">Lohesvar.</a>
             
-            <nav class="nav-links" id="nav-links">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="#achievements" class="nav-link">Achievements</a>
-                <a href="#works" class="nav-link">Works</a>
+            <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+                <a href="{{ home_prefix }}#about" class="nav-link">About</a>
+                <a href="/about-lohesvar" class="nav-link">Full Profile</a>
+                <a href="{{ home_prefix }}#skills" class="nav-link">Skills</a>
+                <a href="{{ home_prefix }}#experience" class="nav-link">Experience</a>
+                <a href="{{ home_prefix }}#services" class="nav-link">Services</a>
+                <a href="{{ home_prefix }}#achievements" class="nav-link">Achievements</a>
+                <a href="{{ home_prefix }}#works" class="nav-link">Works</a>
                 <a href="/resume" class="btn btn-outline nav-btn" target="_blank" rel="noopener">Resume</a>
                 <!-- Theme Toggle Button -->
                 <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
@@ -63,7 +83,7 @@
                 </button>
             </nav>
             
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
@@ -71,7 +91,7 @@
     </header>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
         {% block content %}{% endblock %}
     </main>
 
@@ -80,7 +100,7 @@
         <div class="container footer-container">
             <!-- Footer Contact Bar -->
             <div class="footer-contact-bar glass-panel reveal-up">
-                <div class="contact-bar-title">Contact Me!</div>
+                <h2 class="contact-bar-title">Contact Me!</h2>
                 <div class="contact-bar-info">
                     <a href="mailto:rslohesvar@gmail.com" class="contact-bar-item">
                         <span class="icon">✉️</span> rslohesvar@gmail.com
@@ -100,14 +120,15 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <h2>Lohesvar <span>✌️</span></h2>
-                    <p>Web Developer.</p>
-                    <p>Crafting digital experiences with calm focus and futuristic creativity.</p>
+                    <p>B.Sc. Computer Science Student.</p>
+                    <p>Building practical projects while developing skills in software engineering and full-stack development.</p>
                 </div>
                 <div class="footer-links">
                     <h3>Explore</h3>
-                    <a href="#about">About</a>
-                    <a href="#services">Services</a>
-                    <a href="#works">Works</a>
+                    <a href="{{ home_prefix }}#about">About</a>
+                    <a href="{{ home_prefix }}#services">Services</a>
+                    <a href="{{ home_prefix }}#works">Works</a>
+                    <a href="/about-lohesvar">Full profile</a>
                 </div>
                 <div class="footer-social">
                     <h3>Connect</h3>

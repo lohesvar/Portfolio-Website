@@ -27,8 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const links = document.querySelectorAll('.nav-link');
 
     hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        hamburger.classList.toggle('active'); // Could be used to animate burger to X
+        const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+        navLinks.classList.toggle('active', !isExpanded);
+        hamburger.classList.toggle('active', !isExpanded);
+        hamburger.setAttribute('aria-expanded', String(!isExpanded));
+        hamburger.setAttribute('aria-label', isExpanded ? 'Open menu' : 'Close menu');
     });
 
     // Close menu when a link is clicked
@@ -36,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');
             hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open menu');
         });
     });
 

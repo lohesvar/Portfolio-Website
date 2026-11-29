@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap');
-
 /* --- Reset & Core --- */
 * {
   margin: 0;
@@ -17,6 +15,24 @@
   --red-primary: #ff003c;
   --red-dark: #b3002a;
   --red-glow: rgba(255, 0, 60, 0.45);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--red-primary);
+  color: #fff;
+  font: 600 1rem var(--font-sans);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* --- Noir Theme (Red/Black) --- */
@@ -276,6 +292,11 @@ header {
 .gallery-card.visible {
   opacity: 1;
   pointer-events: auto;
+}
+
+.gallery-card:focus-visible .card-inner {
+  outline: 3px solid var(--red-primary);
+  outline-offset: 5px;
 }
 
 .card-inner {

@@ -103,6 +103,14 @@ html[data-theme="light"] .hero-ambient-glow {
     text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
+.hero-name-initials {
+    display: inline-block;
+    margin-left: 0.08em;
+    font-size: 0.34em;
+    letter-spacing: 0.1em;
+    vertical-align: 0.28em;
+}
+
 html[data-theme="light"] .hero-watermark-title {
     background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.04) 100%);
     -webkit-background-clip: text;
